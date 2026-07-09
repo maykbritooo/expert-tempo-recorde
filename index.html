@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Expert em Tempo Recorde — Método dos 2 Fundamentos</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,typography,aspect-ratio,line-clamp,container-queries"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: { 50:'#eff6ff',100:'#dbeafe',200:'#bfdbfe',300:'#93c5fd',400:'#60a5fa',500:'#3b82f6',600:'#2563eb',700:'#1d4ed8',800:'#1e40af',900:'#1e3a8a' },
+            surface: '#f0f7ff',
+            card: '#ffffff',
+            dark: '#0f172a',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+    body { font-family: 'Inter', sans-serif; }
+    .dna-line { animation: dna-pulse 3s ease-in-out infinite alternate; }
+    @keyframes dna-pulse { 0%{opacity:.4} 100%{opacity:1} }
+    .fade-up { animation: fadeUp .5s ease-out both; }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+    .hover-lift { transition: transform .2s, box-shadow .2s; }
+    .hover-lift:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(37,99,235,.15); }
+    .progress-fill { transition: width .8s ease-out; }
+    .step-card { transition: all .3s ease; }
+    .step-card.active { border-color: #2563eb !important; background: #eff6ff !important; }
+    .check-btn { transition: all .2s; }
+    .check-btn.checked { background: #2563eb; color: white; }
+  </style>
+</head>
+<body class="bg-surface text-dark min-h-screen">
+
+  <!-- Hero -->
+  <header class="bg-gradient-to-br from-primary-700 via-primary-600 to-primary-800 text-white px-4 py-10 md:py-16">
+    <div class="max-w-3xl mx-auto text-center">
+      <div class="inline-flex items-center gap-2 bg-white/15 rounded-md px-3 py-1 text-sm font-medium mb-4 backdrop-blur">
+        <i data-lucide="zap" class="w-4 h-4"></i>
+        Método Comprovado
+      </div>
+      <h1 class="text-3xl md:text-5xl font-black leading-tight mb-3">Expert em<br>Tempo Recorde</h1>
+      <p class="text-primary-100 text-base md:text-lg max-w-xl mx-auto">Apenas <span class="font-bold text-white">2 fundamentos</span> separam você do top 1% em qualquer habilidade. Sem fórmula mágica — só o que realmente funciona.</p>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-4 py-8 space-y-8">
+
+    <!-- Overview Cards -->
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="bg-card border-2 border-primary-200 rounded-md p-4 hover-lift cursor-pointer" onclick="scrollToSection('fund1')">
+        <div class="flex items-center gap-3 mb-3">
+          <div class="w-10 h-10 rounded-md bg-primary-100 flex items-center justify-center">
+            <i data-lucide="book-open" class="w-5 h-5 text-primary-700"></i>
+          </div>
+          <div>
+            <span class="text-xs font-semibold text-primary-600 uppercase tracking-wide">Fundamento 1</span>
+            <h3 class="font-bold text-base">3-5 Livros</h3>
+          </div>
+        </div>
+        <p class="text-sm text-slate-600">Ler livros para praticantes com ângulos diferentes sobre o tema.</p>
+      </div>
+      <div class="bg-card border-2 border-primary-200 rounded-md p-4 hover-lift cursor-pointer" onclick="scrollToSection('fund2')">
+        <div class="flex items-center gap-3 mb-3">
+          <div class="w-10 h-10 rounded-md bg-primary-100 flex items-center justify-center">
+            <i data-lucide="target" class="w-5 h-5 text-primary-700"></i>
+          </div>
+          <div>
+            <span class="text-xs font-semibold text-primary-600 uppercase tracking-wide">Fundamento 2</span>
+            <h3 class="font-bold text-base">Prática Deliberada</h3>
+          </div>
+        </div>
+        <p class="text-sm text-slate-600">Treinar todo dia com volume definido, feedback e progressão de técnicas.</p>
+      </div>
+    </section>
+
+    <!-- DNA Visual: Simultâneo -->
+    <section class="bg-card border-2 border-primary-200 rounded-md p-5">
+      <div class="flex items-center gap-2 mb-4">
+        <i data-lucide="dna" class="w-5 h-5 text-primary-600"></i>
+        <h2 class="font-bold text-lg">O Segredo: Fazer os Dois ao Mesmo Tempo</h2>
+      </div>
+      <div class="relative py-4">
+        <!-- Timeline -->
+        <div class="flex items-center justify-between text-xs font-semibold text-slate-400 mb-2 px-2">
+          <span>Dia 1</span><span>Dia N</span>
+        </div>
+        <div class="relative h-24 flex items-center">
+          <!-- Central line -->
+          <div class="absolute inset-x-0 top-1/2 h-0.5 bg-primary-200 -translate-y-1/2"></div>
+          <!-- DNA nodes -->
+          <div class="flex justify-between w-full relative z-10" id="dna-container"></div>
+        </div>
+        <div class="flex justify-between text-xs mt-2 px-2">
+          <div class="flex items-center gap-1"><span class="w-3 h-3 rounded-full bg-primary-500 inline-block"></span> Leitura</div>
+          <div class="flex items-center gap-1"><span class="w-3 h-3 rounded-full bg-primary-300 inline-block"></span> Prática</div>
+        </div>
+      </div>
+      <p class="text-sm text-slate-600 mt-2">A leitura alimenta a prática. A prática reforça os conceitos. Nunca faça um sem o outro.</p>
+    </section>
+
+    <!-- Fundamento 1 -->
+    <section id="fund1" class="space-y-4">
+      <div class="flex items-center gap-2">
+        <div class="w-8 h-8 rounded-md bg-primary-600 flex items-center justify-center text-white font-black text-sm">1</div>
+        <h2 class="font-bold text-xl">Ler 3-5 Livros</h2>
+      </div>
+
+      <div class="bg-card border-2 border-primary-100 rounded-md p-4 space-y-4">
+        <h3 class="font-semibold text-base flex items-center gap-2">
+          <i data-lucide="filter" class="w-4 h-4 text-primary-600"></i>
+          Regras para Escolher os Livros
+        </h3>
+
+        <div class="space-y-3">
+          <div class="flex gap-3 items-start p-3 bg-primary-50 rounded-md border border-primary-100">
+            <i data-lucide="check-circle" class="w-5 h-5 text-primary-600 mt-0.5 flex-shrink-0"></i>
+            <div>
+              <p class="font-semibold text-sm">Para praticantes</p>
+              <p class="text-xs text-slate-600">Livros que profissionais da área leem. Nada de capa de autoajuda virada na estante.</p>
+            </div>
+          </div>
+          <div class="flex gap-3 items-start p-3 bg-primary-50 rounded-md border border-primary-100">
+            <i data-lucide="shuffle" class="w-5 h-5 text-primary-600 mt-0.5 flex-shrink-0"></i>
+            <div>
+              <p class="font-semibold text-sm">Ângulos diferentes</p>
+              <p class="text-xs text-slate-600">Cada livro deve trazer uma perspectiva complementar, não mais do mesmo.</p>
+            </div>
+          </div>
+          <div class="flex gap-3 items-start p-3 bg-primary-50 rounded-md border border-primary-100">
+            <i data-lucide="clock" class="w-5 h-5 text-primary-600 mt-0.5 flex-shrink-0"></i>
+            <div>
+              <p class="font-semibold text-sm">Leia de verdade</p>
+              <p class="text-xs text-slate-600">Não peça resumo pra IA. O tempo com a informação (15-20h por livro) é onde as conexões acontecem.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Exemplos interativos -->
+      <div class="bg-card border-2 border-primary-100 rounded-md p-4">
+        <h3 class="font-semibold text-base mb-3 flex items-center gap-2">
+          <i data-lucide="layers" class="w-4 h-4 text-primary-600"></i>
+          Ângulos na Prática
+        </h3>
+        <div class="flex gap-2 mb-3 flex-wrap">
+          <button onclick="showExample('poker')" class="example-btn px-3 py-1.5 rounded-md text-xs font-semibold border-2 border-primary-200 hover:border-primary-500 transition-colors" data-example="poker">Pôker</button>
+          <button onclick="showExample('copy')" class="example-btn px-3 py-1.5 rounded-md text-xs font-semibold border-2 border-primary-200 hover:border-primary-500 transition-colors" data-example="copy">Copywriting</button>
+          <button onclick="showExample('code')" class="example-btn px-3 py-1.5 rounded-md text-xs font-semibold border-2 border-primary-200 hover:border-primary-500 transition-colors" data-example="code">Programação</button>
+        </div>
+        <div id="example-content" class="text-sm text-slate-600 p-3 bg-slate-50 rounded-md min-h-[60px]">
+          <p class="text-xs text-slate-400 italic">Clique em uma área acima</p>
+        </div>
+      </div>
+
+      <!-- Livro vs Curso -->
+      <div class="bg-card border-2 border-primary-100 rounded-md p-4">
+        <h3 class="font-semibold text-base mb-3 flex items-center gap-2">
+          <i data-lucide="scale" class="w-4 h-4 text-primary-600"></i>
+          Livro ou Curso?
+        </h3>
+        <div class="grid grid-cols-2 gap-3">
+          <div class="p-3 bg-primary-50 rounded-md border border-primary-100 text-center">
+            <i data-lucide="book-open" class="w-6 h-6 text-primary-600 mx-auto mb-2"></i>
+            <p class="font-semibold text-xs">Livros</p>
+            <p class="text-xs text-slate-500 mt-1">Áreas clássicas e consolidadas</p>
+          </div>
+          <div class="p-3 bg-primary-50 rounded-md border border-primary-100 text-center">
+            <i data-lucide="play-circle" class="w-6 h-6 text-primary-600 mx-auto mb-2"></i>
+            <p class="font-semibold text-xs">Cursos</p>
+            <p class="text-xs text-slate-500 mt-1">Áreas novas sem bons livros ainda</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fundamento 2 -->
+    <section id="fund2" class="space-y-4">
+      <div class="flex items-center gap-2">
+        <div class="w-8 h-8 rounded-md bg-primary-600 flex items-center justify-center text-white font-black text-sm">2</div>
+        <h2 class="font-bold text-xl">Prática Deliberada</h2>
+      </div>
+
+      <!-- Pipeline -->
+      <div class="bg-card border-2 border-primary-100 rounded-md p-4">
+        <h3 class="font-semibold text-base mb-4 flex items-center gap-2">
+          <i data-lucide="git-branch" class="w-4 h-4 text-primary-600"></i>
+          Pipeline da Prática
+        </h3>
+        <div class="space-y-0">
+          <div class="flex items-start gap-3 step-card p-3 rounded-md border-2 border-transparent cursor-pointer" onclick="toggleStep(this, 0)">
+            <div class="w-8 h-8 rounded-full bg-primary-100 flex items-center justify-center flex-shrink-0 text-sm font-bold text-primary-700">1</div>
+            <div>
+              <p class="font-semibold text-sm">Todo dia</p>
+              <p class="text-xs text-slate-500">Consistência diária, sem exceções.</p>
+            </div>
+          </div>
+          <div class="w-0.5 h-4 bg-primary-200 ml-[15px]"></div>
+          <div class="flex items-start gap-3 step-card p-3 rounded-md border-2 border-transparent cursor-pointer" onclick="toggleStep(this, 1)">
+            <div class="w-8 h-8 rounded-full bg-primary-100 flex items-center justify-center flex-shrink-0 text-sm font-bold text-primary-700">2</div>
+            <div>
+              <p class="font-semibold text-sm">Volume pré-determinado</p>
+              <p class="text-xs text-slate-500">X quantidade por dia. Ex: 1h de pôker, 2 e-mails de copy, 3 anúncios.</p>
+            </div>
+          </div>
+          <div class="w-0.5 h-4 bg-primary-200 ml-[15px]"></div>
+          <div class="flex items-start gap-3 step-card p-3 rounded-md border-2 border-transparent cursor-pointer" onclick="toggleStep(this, 2)">
+            <div class="w-8 h-8 rounded-full bg-primary-100 flex items-center justify-center flex-shrink-0 text-sm font-bold text-primary-700">3</div>
+            <div>
+              <p class="font-semibold text-sm">Refazer algo bom à mão</p>
+              <p class="text-xs text-slate-500">Pegar uma referência excelente e recriá-la do zero, sem IA.</p>
+            </div>
+          </div>
+          <div class="w-0.5 h-4 bg-primary-200 ml-[15px]"></div>
+          <div class="flex items-start gap-3 step-card p-3 rounded-md border-2 border-transparent cursor-pointer" onclick="toggleStep(this, 3)">
+            <div class="w-8 h-8 rounded-full bg-primary-100 flex items-center justify-center flex-shrink-0 text-sm font-bold text-primary-700">4</div>
+            <div>
+              <p class="font-semibold text-sm">Feedback + Análise</p>
+              <p class="text-xs text-slate-500">Depois de fazer, analisar com base no que leu. Idealmente com um mentor.</p>
+            </div>
+          </div>
+          <div class="w-0.5 h-4 bg-primary-200 ml-[15px]"></div>
+          <div class="flex items-start gap-3 step-card p-3 rounded-md border-2 border-transparent cursor-pointer" onclick="toggleStep(this, 4)">
+            <div class="w-8 h-8 rounded-full bg-primary-100 flex items-center justify-center flex-shrink-0 text-sm font-bold text-primary-700">5</div>
+            <div>
+              <p class="font-semibold text-sm">Melhorar o que já é bom</p>
+              <p class="text-xs text-slate-500">Depois de refazer, tente melhorar a referência original.</p>
+            </div>
+          </div>
+          <div class="w-0.5 h-4 bg-primary-200 ml-[15px]"></div>
+          <div class="flex items-start gap-3 step-card p-3 rounded-md border-2 border-transparent cursor-pointer" onclick="toggleStep(this, 5)">
+            <div class="w-8 h-8 rounded-full bg-primary-100 flex items-center justify-center flex-shrink-0 text-sm font-bold text-primary-700">6</div>
+            <div>
+              <p class="font-semibold text-sm">Quebrar em técnicas</p>
+              <p class="text-xs text-slate-500">Isole sub-habilidades e pratique cada uma separadamente.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Exemplos de prática por área -->
+      <div class="bg-card border-2 border-primary-100 rounded-md p-4">
+        <h3 class="font-semibold text-base mb-3 flex items-center gap-2">
+          <i data-lucide="puzzle" class="w-4 h-4 text-primary-600"></i>
+          Quebrando em Técnicas
+        </h3>
+        <div class="grid grid-cols-3 gap-2 text-center">
+          <div class="p-2 bg-primary-50 rounded-md border border-primary-100 hover-lift">
+            <p class="text-xs font-bold text-primary-700">Cozinha</p>
+            <p class="text-xs text-slate-500 mt-1">Ovo → Molhos → Grelha → Confeitaria</p>
+          </div>
+          <div class="p-2 bg-primary-50 rounded-md border border-primary-100 hover-lift">
+            <p class="text-xs font-bold text-primary-700">Copy</p>
+            <p class="text-xs text-slate-500 mt-1">Títulos → Hooks → E-mails → VSL</p>
+          </div>
+          <div class="p-2 bg-primary-50 rounded-md border border-primary-100 hover-lift">
+            <p class="text-xs font-bold text-primary-700">Pôker</p>
+            <p class="text-xs text-slate-500 mt-1">Contas → Leitura → Blefes → Emoções</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tracker Interativo -->
+    <section class="bg-card border-2 border-primary-200 rounded-md p-5">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="font-bold text-lg flex items-center gap-2">
+          <i data-lucide="bar-chart-3" class="w-5 h-5 text-primary-600"></i>
+          Seu Progresso
+        </h2>
+        <button onclick="resetTracker()" class="text-xs text-slate-400 hover:text-primary-600 transition-colors flex items-center gap-1">
+          <i data-lucide="rotate-ccw" class="w-3 h-3"></i> Reset
+        </button>
+      </div>
+
+      <!-- Progress bar -->
+      <div class="mb-4">
+        <div class="flex justify-between text-xs font-semibold mb-1">
+          <span class="text-slate-500">Checklist</span>
+          <span id="progress-text" class="text-primary-600">0/8</span>
+        </div>
+        <div class="w-full h-2.5 bg-primary-100 rounded-full overflow-hidden">
+          <div id="progress-bar" class="h-full bg-primary-600 rounded-full progress-fill" style="width:0%"></div>
+        </div>
+      </div>
+
+      <div class="space-y-2" id="checklist">
+        <div class="flex items-center gap-2">
+          <button onclick="toggleCheck(this)" class="check-btn w-6 h-6 rounded-md border-2 border-primary-300 flex items-center justify-center flex-shrink-0" data-checked="false">
+            <i data-lucide="check" class="w-3 h-3 opacity-0"></i>
+          </button>
+          <span class="text-sm">Escolhi a habilidade que quero dominar</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="toggleCheck(this)" class="check-btn w-6 h-6 rounded-md border-2 border-primary-300 flex items-center justify-center flex-shrink-0" data-checked="false">
+            <i data-lucide="check" class="w-3 h-3 opacity-0"></i>
+          </button>
+          <span class="text-sm">Pesquisei 3-5 livros para praticantes</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="toggleCheck(this)" class="check-btn w-6 h-6 rounded-md border-2 border-primary-300 flex items-center justify-center flex-shrink-0" data-checked="false">
+            <i data-lucide="check" class="w-3 h-3 opacity-0"></i>
+          </button>
+          <span class="text-sm">Verifiquei se têm ângulos/perspectivas diferentes</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="toggleCheck(this)" class="check-btn w-6 h-6 rounded-md border-2 border-primary-300 flex items-center justify-center flex-shrink-0" data-checked="false">
+            <i data-lucide="check" class="w-3 h-3 opacity-0"></i>
+          </button>
+          <span class="text-sm">Comecei a ler o primeiro livro</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="toggleCheck(this)" class="check-btn w-6 h-6 rounded-md border-2 border-primary-300 flex items-center justify-center flex-shrink-0" data-checked="false">
+            <i data-lucide="check" class="w-3 h-3 opacity-0"></i>
+          </button>
+          <span class="text-sm">Defini meu volume diário de prática</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="toggleCheck(this)" class="check-btn w-6 h-6 rounded-md border-2 border-primary-300 flex items-center justify-center flex-shrink-0" data-checked="false">
+            <i data-lucide="check" class="w-3 h-3 opacity-0"></i>
+          </button>
+          <span class="text-sm">Pratiquei refazendo algo bom à mão</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="toggleCheck(this)" class="check-btn w-6 h-6 rounded-md border-2 border-primary-300 flex items-center justify-center flex-shrink-0" data-checked="false">
+            <i data-lucide="check" class="w-3 h-3 opacity-0"></i>
+          </button>
+          <span class="text-sm">Fiz auto-feedback baseado na leitura</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="toggleCheck(this)" class="check-btn w-6 h-6 rounded-md border-2 border-primary-300 flex items-center justify-center flex-shrink-0" data-checked="false">
+            <i data-lucide="check" class="w-3 h-3 opacity-0"></i>
+          </button>
+          <span class="text-sm">Estou fazendo leitura + prática simultaneamente</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mitos -->
+    <section class="bg-card border-2 border-primary-100 rounded-md p-5">
+      <h2 class="font-bold text-lg mb-4 flex items-center gap-2">
+        <i data-lucide="alert-triangle" class="w-5 h-5 text-primary-600"></i>
+        O Que NÃO Funciona
+      </h2>
+      <div class="space-y-2">
+        <div class="flex items-start gap-2 p-2 bg-red-50 rounded-md border border-red-100">
+          <i data-lucide="x-circle" class="w-4 h-4 text-red-500 mt-0.5 flex-shrink-0"></i>
+          <p class="text-sm text-slate-700">Pedir resumo de livro pra IA e achar que aprendeu</p>
+        </div>
+        <div class="flex items-start gap-2 p-2 bg-red-50 rounded-md border border-red-100">
+          <i data-lucide="x-circle" class="w-4 h-4 text-red-500 mt-0.5 flex-shrink-0"></i>
+          <p class="text-sm text-slate-700">Ler 5 livros primeiro e só depois praticar</p>
+        </div>
+        <div class="flex items-start gap-2 p-2 bg-red-50 rounded-md border border-red-100">
+          <i data-lucide="x-circle" class="w-4 h-4 text-red-500 mt-0.5 flex-shrink-0"></i>
+          <p class="text-sm text-slate-700">Só praticar sem base teórica nenhuma</p>
+        </div>
+        <div class="flex items-start gap-2 p-2 bg-red-50 rounded-md border border-red-100">
+          <i data-lucide="x-circle" class="w-4 h-4 text-red-500 mt-0.5 flex-shrink-0"></i>
+          <p class="text-sm text-slate-700">Ler livros de autoajuda/mercado de massa como base</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Resultado final -->
+    <section class="bg-gradient-to-br from-primary-600 to-primary-800 text-white rounded-md p-5">
+      <div class="flex items-center gap-2 mb-3">
+        <i data-lucide="trophy" class="w-5 h-5"></i>
+        <h2 class="font-bold text-lg">O Que Você Desbloqueia</h2>
+      </div>
+      <p class="text-sm text-primary-100 mb-4">Depois de virar expert com esse método, você desbloqueia um modelo de negócios poderoso:</p>
+      <div class="bg-white/15 rounded-md p-4 backdrop-blur">
+        <p class="font-bold text-base mb-1">Freelancer Full Stack</p>
+        <ul class="text-sm text-primary-100 space-y-1">
+          <li class="flex items-center gap-2"><i data-lucide="check" class="w-3 h-3"></i> Flexibilidade de horas (10h a 80h/semana)</li>
+          <li class="flex items-center gap-2"><i data-lucide="check" class="w-3 h-3"></i> Controle sobre renda</li>
+          <li class="flex items-center gap-2"><i data-lucide="check" class="w-3 h-3"></i> Escalável ou não — você decide</li>
+          <li class="flex items-center gap-2"><i data-lucide="check" class="w-3 h-3"></i> Não precisa vender curso</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Formula resumo -->
+    <section class="bg-card border-2 border-primary-300 rounded-md p-5 text-center">
+      <h2 class="font-bold text-lg mb-3">A Fórmula</h2>
+      <div class="flex items-center justify-center gap-2 flex-wrap text-sm">
+        <span class="bg-primary-100 text-primary-800 font-bold px-3 py-1.5 rounded-md">3-5 Livros</span>
+        <span class="text-primary-400 font-black text-lg">+</span>
+        <span class="bg-primary-100 text-primary-800 font-bold px-3 py-1.5 rounded-md">Prática Deliberada</span>
+        <span class="text-primary-400 font-black text-lg">+</span>
+        <span class="bg-primary-100 text-primary-800 font-bold px-3 py-1.5 rounded-md">Simultaneamente</span>
+        <span class="text-primary-400 font-black text-lg">=</span>
+        <span class="bg-primary-600 text-white font-bold px-3 py-1.5 rounded-md">Top 1%</span>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="text-center text-xs text-slate-400 py-6">
+    Baseado no vídeo de Bruno Perini · Mini App Educativo
+  </footer>
+
+  <script>
+    lucide.createIcons();
+
+    // DNA visualization
+    const dnaContainer = document.getElementById('dna-container');
+    for (let i = 0; i < 10; i++) {
+      const offset = Math.sin(i * 0.7) * 20;
+      const div = document.createElement('div');
+      div.className = 'flex flex-col items-center gap-1';
+      div.innerHTML = `
+        <div class="w-3 h-3 rounded-full bg-primary-500 dna-line" style="transform:translateY(${-offset}px);animation-delay:${i*0.2}s"></div>
+        <div class="w-px h-4 bg-primary-200" style="height:${Math.abs(offset)*2+8}px"></div>
+        <div class="w-3 h-3 rounded-full bg-primary-300 dna-line" style="transform:translateY(${offset}px);animation-delay:${i*0.2+0.5}s"></div>
+      `;
+      dnaContainer.appendChild(div);
+    }
+
+    // Examples
+    const examples = {
+      poker: '<b>Pôker:</b> Livro 1 → Matemática e estatística. Livro 2 → Leitura de jogo e pessoas. Livro 3 → Controle emocional e vieses.',
+      copy: '<b>Copywriting:</b> Livro 1 → Técnica direta (Ogilvy). Livro 2 → Branding e posicionamento. Livro 3 → Psicologia da persuasão.',
+      code: '<b>Programação:</b> Livro 1 → Fundamentos e algoritmos. Livro 2 → Arquitetura e design patterns. Livro 3 → Performance e otimização.'
+    };
+    function showExample(key) {
+      document.getElementById('example-content').innerHTML = '<p class="text-sm">'+examples[key]+'</p>';
+      document.querySelectorAll('.example-btn').forEach(b => {
+        b.classList.toggle('bg-primary-600', b.dataset.example === key);
+        b.classList.toggle('text-white', b.dataset.example === key);
+        b.classList.toggle('border-primary-600', b.dataset.example === key);
+      });
+    }
+
+    // Step toggle
+    function toggleStep(el, idx) {
+      el.classList.toggle('active');
+    }
+
+    // Checklist
+    function toggleCheck(btn) {
+      const checked = btn.dataset.checked === 'true';
+      btn.dataset.checked = (!checked).toString();
+      btn.classList.toggle('checked', !checked);
+      btn.querySelector('i').style.opacity = checked ? '0' : '1';
+      updateProgress();
+      saveState();
+    }
+    function updateProgress() {
+      const btns = document.querySelectorAll('.check-btn');
+      const total = btns.length;
+      const done = [...btns].filter(b => b.dataset.checked === 'true').length;
+      document.getElementById('progress-text').textContent = done+'/'+total;
+      document.getElementById('progress-bar').style.width = (done/total*100)+'%';
+    }
+    function resetTracker() {
+      document.querySelectorAll('.check-btn').forEach(b => {
+        b.dataset.checked = 'false';
+        b.classList.remove('checked');
+        b.querySelector('i').style.opacity = '0';
+      });
+      updateProgress();
+      localStorage.removeItem('expert-tracker');
+    }
+    function saveState() {
+      const states = [...document.querySelectorAll('.check-btn')].map(b => b.dataset.checked);
+      localStorage.setItem('expert-tracker', JSON.stringify(states));
+    }
+    function loadState() {
+      const saved = localStorage.getItem('expert-tracker');
+      if (!saved) return;
+      const states = JSON.parse(saved);
+      document.querySelectorAll('.check-btn').forEach((b, i) => {
+        if (states[i] === 'true') {
+          b.dataset.checked = 'true';
+          b.classList.add('checked');
+          b.querySelector('i').style.opacity = '1';
+        }
+      });
+      updateProgress();
+    }
+    loadState();
+
+    function scrollToSection(id) {
+      document.getElementById(id).scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  </script>
+</body>
+</html>
